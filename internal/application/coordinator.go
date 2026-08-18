@@ -70,14 +70,8 @@ var evaluators = map[string]func(policy.Context) (policy.Result, error){
 	"RepositoryResultIsIsolated":        policy.EvaluateRepositoryResultIsIsolated,
 	"RecoveredMetadataIsInitialized":    policy.EvaluateRecoveredMetadataIsInitialized,
 	"WorkerStopsOnCancellation":         policy.EvaluateWorkerStopsOnCancellation,
-	"ResourceReleaseIsReported": func(ctx policy.Context) (policy.Result, error) {
-		result, err := policy.EvaluateResourceReleaseIsReported(ctx)
-		if err != nil {
-			return policy.Result{}, err
-		}
-		return result, nil
-	},
-	"DeploymentPriorityIsStable": policy.EvaluateDeploymentPriorityIsStable,
+	"ResourceReleaseIsReported":         policy.EvaluateResourceReleaseIsReported,
+	"DeploymentPriorityIsStable":        policy.EvaluateDeploymentPriorityIsStable,
 }
 
 func Rules() []string {
